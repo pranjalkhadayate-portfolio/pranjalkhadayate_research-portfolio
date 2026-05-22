@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranjal Khadayate, UX Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0e0c;
+    --ink-muted: #5a5850;
+    --ink-faint: #9a9890;
+    --paper: #f8f6f0;
+    --paper-warm: #f0ede4;
+    --paper-card: #ffffff;
+    --accent: #c84b1a;
+    --accent-light: #f5e9e3;
+    --accent-dark: #8a3010;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --border: rgba(15,14,12,0.12);
+    --border-strong: rgba(15,14,12,0.22);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,246,240,0.92); backdrop-filter: blur(12px); border-bottom: 0.5px solid var(--border); padding: 0 5vw; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: var(--serif); font-size: 18px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding: 0 5vw; padding-top: 60px; position: relative; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 48px 80px 0; position: relative; z-index: 2; }
+  .hero-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(48px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 28px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 17px; line-height: 1.8; color: var(--ink-muted); max-width: 440px; margin-bottom: 40px; font-weight: 300; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); padding: 14px 28px; border-radius: 2px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.01em; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border-strong); color: var(--ink); padding: 14px 28px; border-radius: 2px; font-size: 14px; font-weight: 400; text-decoration: none; letter-spacing: 0.01em; transition: border-color 0.2s, color 0.2s; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right { display: flex; align-items: center; justify-content: center; padding: 80px 0; position: relative; }
+  .hero-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 380px; }
+  .stat-card { background: var(--paper-card); border: 0.5px solid var(--border); border-radius: 4px; padding: 28px 24px; position: relative; overflow: hidden; transition: transform 0.2s; }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-card.accent { background: var(--ink); color: var(--paper); }
+  .stat-card.teal { background: var(--teal); color: white; }
+  .stat-number { font-family: var(--serif); font-size: 48px; line-height: 1; letter-spacing: -0.04em; margin-bottom: 8px; }
+  .stat-card.accent .stat-number, .stat-card.teal .stat-number { color: inherit; }
+  .stat-label { font-size: 12px; font-weight: 400; color: var(--ink-muted); letter-spacing: 0.02em; text-transform: uppercase; }
+  .stat-card.accent .stat-label { color: rgba(248,246,240,0.6); }
+  .stat-card.teal .stat-label { color: rgba(255,255,255,0.7); }
+  .stat-card.wide { grid-column: span 2; }
+  .clients-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .client-pill { background: var(--paper-warm); border: 0.5px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 12px; color: var(--ink-muted); font-weight: 500; }
+
+  section { padding: 100px 5vw; }
+  section:nth-child(even) { background: var(--paper-card); }
+  .section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 64px; }
+  .section-num { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.1em; }
+  h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.1; color: var(--ink); }
+  h2 em { font-style: italic; color: var(--accent); }
+
+  /* DOMAIN BADGES */
+  .domain-strip { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 56px; margin-top: -32px; }
+  .domain-badge { display: flex; align-items: center; gap: 8px; background: var(--paper-card); border: 0.5px solid var(--border); border-radius: 100px; padding: 7px 16px; font-size: 13px; color: var(--ink-muted); }
+  .domain-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-orange { background: #c84b1a; }
+  .dot-blue { background: #185fa5; }
+  .dot-teal { background: #0f6e56; }
+  .dot-purple { background: #534ab7; }
+  .dot-amber { background: #ba7517; }
+
+  /* WORK */
+  .work-list { display: flex; flex-direction: column; gap: 2px; }
+  .work-item { background: var(--paper); border: 0.5px solid var(--border); border-radius: 4px; overflow: hidden; transition: border-color 0.2s; }
+  .work-item:hover { border-color: var(--accent); }
+  .work-header { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 24px; padding: 32px 36px; cursor: pointer; }
+  .work-index { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; }
+  .work-meta h3 { font-family: var(--serif); font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 6px; }
+  .work-meta p { font-size: 14px; color: var(--ink-muted); }
+  .work-tags { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+  .tag { border: 0.5px solid var(--border-strong); border-radius: 100px; padding: 4px 14px; font-size: 12px; color: var(--ink-muted); }
+  .tag.accent-tag { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .work-body { padding: 0 36px 40px; border-top: 0.5px solid var(--border); display: none; }
+  .work-body.open { display: block; }
+
+  .work-body-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 32px; padding-top: 32px; }
+  .work-col h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 0.5px solid var(--border); }
+  .work-col p { font-size: 14px; color: var(--ink-muted); line-height: 1.75; margin-bottom: 12px; }
+  .work-col ul { padding-left: 0; list-style: none; }
+  .work-col li { font-size: 14px; color: var(--ink-muted); line-height: 1.7; padding-left: 16px; position: relative; margin-bottom: 6px; }
+  .work-col li::before { content: '–'; position: absolute; left: 0; color: var(--ink-faint); }
+
+  .impact-bar { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; padding: 16px 20px; margin-top: 28px; }
+  .impact-bar p { font-size: 13px; color: var(--accent-dark); font-weight: 500; margin: 0; line-height: 1.6; }
+  .impact-bar span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); display: block; margin-bottom: 4px; }
+
+  .insight-pills { display: flex; flex-direction: column; gap: 8px; }
+  .insight-pill { background: var(--teal-light); border: 0.5px solid rgba(15,110,86,0.2); border-radius: 2px; padding: 10px 14px; font-size: 13px; color: var(--teal); line-height: 1.6; }
+  .insight-pill strong { color: #085041; font-weight: 500; }
+
+  .method-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .method-chip { background: var(--paper-warm); border: 0.5px solid var(--border); border-radius: 2px; padding: 4px 10px; font-size: 12px; color: var(--ink-muted); }
+
+  .work-toggle { width: 32px; height: 32px; border: 0.5px solid var(--border-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--ink-muted); transition: all 0.2s; flex-shrink: 0; cursor: pointer; line-height: 1; }
+  .work-toggle.open { background: var(--accent); border-color: var(--accent); color: white; transform: rotate(45deg); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skill-block { padding: 28px; border: 0.5px solid var(--border); border-radius: 4px; background: var(--paper); position: relative; transition: border-color 0.2s; }
+  .skill-block:hover { border-color: var(--border-strong); }
+  .skill-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); border-radius: 4px 0 0 4px; opacity: 0; transition: opacity 0.2s; }
+  .skill-block:hover::before { opacity: 1; }
+  .skill-icon { font-size: 24px; margin-bottom: 14px; }
+  .skill-title { font-family: var(--serif); font-size: 19px; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .skill-tag { background: var(--paper-warm); border: 0.5px solid var(--border); border-radius: 2px; padding: 3px 10px; font-size: 12px; color: var(--ink-muted); }
+
+  /* PROCESS */
+  .process-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .process-row::before { content: ''; position: absolute; top: 32px; left: 10%; right: 10%; height: 1px; background: var(--border-strong); z-index: 0; }
+  .process-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 0 12px; position: relative; z-index: 1; }
+  .process-dot { width: 64px; height: 64px; border-radius: 50%; background: var(--paper-card); border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; }
+  .process-step h4 { font-family: var(--serif); font-size: 16px; letter-spacing: -0.01em; }
+  .process-step p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+  .methods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .problem-statement { background: #fdf3ef; border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; font-style: italic; color: var(--accent-dark); line-height: 1.65; font-weight: 500; }
+  .method-card { background: var(--paper); border: 0.5px solid var(--border); border-radius: 4px; padding: 24px; transition: transform 0.2s; }
+  .method-card:hover { transform: translateY(-3px); }
+  .method-num { font-family: var(--mono); font-size: 26px; color: var(--accent); font-weight: 500; line-height: 1; margin-bottom: 12px; }
+  .method-card h4 { font-family: var(--serif); font-size: 16px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .method-card p { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+  /* QUOTE */
+  .quote-section { background: var(--ink); color: var(--paper); padding: 80px 5vw; text-align: center; }
+  .big-quote { font-family: var(--serif); font-size: clamp(22px, 3.5vw, 40px); font-style: italic; line-height: 1.4; max-width: 780px; margin: 0 auto 32px; letter-spacing: -0.02em; }
+  .quote-attr { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: rgba(248,246,240,0.5); text-transform: uppercase; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start; }
+  .about-sidebar { position: static; }
+  .about-name-card { background: var(--ink); color: var(--paper); border-radius: 4px; padding: 36px; margin-bottom: 20px; }
+  .about-name-card .name { font-family: var(--serif); font-size: 30px; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .about-name-card .title { font-size: 13px; color: rgba(248,246,240,0.6); font-weight: 300; }
+  .about-contact { background: var(--paper-warm); border: 0.5px solid var(--border); border-radius: 4px; padding: 20px; }
+  .contact-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item:hover { color: var(--accent); }
+  .contact-icon { width: 30px; height: 30px; background: var(--paper-card); border: 0.5px solid var(--border); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .about-content h3 { font-family: var(--serif); font-size: 26px; letter-spacing: -0.02em; margin-bottom: 14px; margin-top: 36px; }
+  .about-content h3:first-child { margin-top: 0; }
+  .about-content p { font-size: 15px; color: var(--ink-muted); line-height: 1.8; margin-bottom: 14px; font-weight: 300; }
+  .exp-item { border-left: 2px solid var(--border); padding-left: 24px; margin-bottom: 28px; position: relative; }
+  .exp-item::before { content: ''; position: absolute; left: -5px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .exp-company { font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .exp-role { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; font-family: var(--mono); letter-spacing: 0.04em; }
+  .exp-item p { font-size: 14px; color: var(--ink-muted); margin-bottom: 0; line-height: 1.7; }
+
+  /* TOOLS */
+  .tools-section { padding: 60px 5vw; border-top: 0.5px solid var(--border); }
+  .tools-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 36px; }
+  .tool-chip { background: var(--paper-card); border: 0.5px solid var(--border); border-radius: 2px; padding: 12px 16px; font-size: 13px; color: var(--ink-muted); text-align: center; transition: border-color 0.2s, color 0.2s; }
+  .tool-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer { background: var(--ink); color: rgba(248,246,240,0.5); padding: 60px 5vw; display: flex; justify-content: space-between; align-items: center; }
+  footer .f-name { font-family: var(--serif); font-size: 28px; color: var(--paper); letter-spacing: -0.02em; }
+  footer p { font-size: 13px; }
+
+  .scroll-line { position: absolute; bottom: 40px; left: 5vw; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-faint); text-transform: uppercase; z-index: 2; }
+  .scroll-line::after { content: ''; width: 1px; height: 48px; background: var(--ink-faint); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.4); opacity: 0.4; } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-right { animation: fadeUp 0.7s ease 0.5s both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .work-body-grid { grid-template-columns: 1fr; }
+    .methods-grid { grid-template-columns: 1fr 1fr; }
+    .process-row { grid-template-columns: 1fr; }
+    .process-row::before { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .work-header { grid-template-columns: 40px 1fr; }
+    .work-tags { display: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Pranjal Khadayate</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="mailto:pranjalkhadayate@gmail.com">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-label">UX Researcher &amp; Design Researcher</div>
+    <h1>Research that<br>moves <em>products</em><br>forward.</h1>
+    <p class="hero-desc">
+      4 years leading end-to-end qualitative and mixed-method research across enterprise software, consumer platforms, mobility, and emerging-market digital experiences. I turn complex human behaviour into decisions teams can act on.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#work">View case studies →</a>
+      <a class="btn-ghost" href="mailto:pranjalkhadayate@gmail.com">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats-grid">
+      <div class="stat-card accent">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Research studies led</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Participants synthesised</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-number">4yr</div>
+        <div class="stat-label">Industry experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Domains covered</div>
+      </div>
+      <div class="stat-card wide">
+        <div class="stat-label" style="margin-bottom: 12px;">Client portfolio</div>
+        <div class="clients-row">
+          <span class="client-pill">Google</span>
+          <span class="client-pill">Meta</span>
+          <span class="client-pill">Maruti Suzuki</span>
+          <span class="client-pill">Royal Enfield</span>
+          <span class="client-pill">Otis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-line">Scroll</div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Selected <em>work</em></h2>
+  </div>
+
+  <div class="domain-strip">
+    <div class="domain-badge"><span class="domain-dot dot-orange"></span>Enterprise &amp; B2B</div>
+    <div class="domain-badge"><span class="domain-dot dot-blue"></span>Trust &amp; Safety</div>
+    <div class="domain-badge"><span class="domain-dot dot-teal"></span>Mobility &amp; EV</div>
+    <div class="domain-badge"><span class="domain-dot dot-purple"></span>Conversational Commerce</div>
+    <div class="domain-badge"><span class="domain-dot dot-amber"></span>Consumer Platforms</div>
+  </div>
+
+  <div class="work-list">
+
+    <!-- CASE 1: OTIS -->
+    <div class="work-item">
+      <div class="work-header" onclick="toggleWork(this)">
+        <span class="work-index">01</span>
+        <div class="work-meta">
+          <h3>Otis, Enterprise Mobility Platform Workflow Research</h3>
+          <p>Heuristic evaluation, contextual inquiry and usability research across complex multi-stakeholder enterprise workflows</p>
+        </div>
+        <div class="work-tags">
+          <span class="tag">Otis</span>
+          <span class="tag accent-tag">Enterprise</span>
+          <span class="tag">Workflow Analysis</span>
+          <span class="tag">B2B</span>
+          <div class="work-toggle">+</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-body-grid">
+          <div class="work-col">
+            <h4>The problem</h4>
+            <div class="problem-statement">How might we understand where, how, and why an enterprise field service platform is failing its users, before any redesign investment is made?</div>
+            <p>Otis operates one of the world's largest elevator and escalator fleets. Their internal enterprise platform, used by field technicians, operations managers, and service coordinators across geographies, had accumulated years of workflow friction. Teams were working around the tool, not with it.</p>
+            <p>The complexity was multi-layered. Each user type had fundamentally different mental models, task frequencies, and stakes. A technician in the field checking a service order has different constraints than an operations manager reviewing escalation queues in a control room. Research needed to surface the reality of all these contexts simultaneously.</p>
+            <div class="impact-bar">
+              <span>Research impact</span>
+              <p>Workflow friction points identified across field, operations, and coordination roles, enabling the product team to prioritise redesign effort with clear evidence, not assumptions.</p>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Approach &amp; execution</h4>
+            <ul>
+              <li>Led heuristic evaluation of existing platform against established usability principles, documenting severity ratings for each issue with contextual rationale</li>
+              <li>Conducted contextual inquiry sessions with field technicians, service coordinators, and operations managers, observing actual workflows rather than relying on self-report</li>
+              <li>Ran moderated usability sessions mapping task completion paths against actual system flows</li>
+              <li>Performed workflow analysis to identify points where users switched to workarounds, spreadsheets, WhatsApp, paper forms, to complete tasks the platform couldn't support</li>
+              <li>Synthesised findings across stakeholder types using affinity mapping to identify shared pain points versus role-specific failures</li>
+              <li>Delivered prioritised recommendations mapped to business impact and implementation complexity</li>
+            </ul>
+            <div class="method-chips">
+              <span class="method-chip">Heuristic Evaluation</span>
+              <span class="method-chip">Contextual Inquiry</span>
+              <span class="method-chip">Workflow Analysis</span>
+              <span class="method-chip">Moderated UT</span>
+              <span class="method-chip">Affinity Mapping</span>
+              <span class="method-chip">Stakeholder Interviews</span>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Key findings</h4>
+            <div class="insight-pills">
+              <div class="insight-pill"><strong>Workaround culture was endemic.</strong> Users had built parallel systems, external spreadsheets, messaging groups, because the platform couldn't surface the right information at the right time for their role.</div>
+              <div class="insight-pill"><strong>Information architecture didn't match mental models.</strong> Terminology and navigation hierarchies were built around internal org structure, not user task flows, creating cognitive overhead on every interaction.</div>
+              <div class="insight-pill"><strong>Cross-role handoffs were invisible in the system.</strong> When a task moved between a technician and a coordinator, neither party had reliable visibility into status, leading to duplicate calls, missed escalations, and trust breakdown.</div>
+              <div class="insight-pill"><strong>Field context was entirely absent from design.</strong> Technicians often worked in low-light, high-noise environments with gloves on. The interface had not accounted for any of these physical constraints.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2: META MaxTAS -->
+    <div class="work-item">
+      <div class="work-header" onclick="toggleWork(this)">
+        <span class="work-index">02</span>
+        <div class="work-meta">
+          <h3>Meta, MaxTAS Panel Research &amp; Usability Testing</h3>
+          <p>Evaluative research on the Meta Business Inbox right-hand panel for the SMB market</p>
+        </div>
+        <div class="work-tags">
+          <span class="tag">Meta</span>
+          <span class="tag accent-tag">Usability Testing</span>
+          <span class="tag">Conversational Commerce</span>
+          <span class="tag">SMB</span>
+          <div class="work-toggle">+</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-body-grid">
+          <div class="work-col">
+            <h4>The problem</h4>
+            <div class="problem-statement">Does the redesigned MaX/TAS panel actually solve usability problems for small business owners managing customer conversations, or does it introduce new ones?</div>
+            <p>The MaX/TAS panel is the right-hand column of Meta Business Inbox, the primary workspace where small and medium businesses manage customer conversations, track orders, and action sales outcomes. A redesign had been developed to address known usability gaps, but before shipping to production, Meta needed validation: does this new design work for real SMB users, in their real workflows?</p>
+            <p>SMB users, particularly those running custom product businesses, have distinct order management behaviours, payment preferences, and communication patterns that global design assumptions often miss. The research needed to surface whether the new design served this specific user group, not just an abstract business persona.</p>
+            <div class="impact-bar">
+              <span>Research impact</span>
+              <p>Findings directly informed redesign priorities for the MaX/TAS panel, with clear evidence on where the new design worked and where it created new friction for the target user group.</p>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Approach &amp; execution</h4>
+            <ul>
+              <li>Owned the full research cycle: screener design, participant recruitment, moderation, daily debriefs, synthesis, and topline report</li>
+              <li>Recruited 7 active SMB advertisers from small-to-medium retail businesses, clothing, custom goods, consumer products</li>
+              <li>Conducted 1:1 remote moderated prototype testing sessions using a structured discussion guide</li>
+              <li>Used think-aloud protocol throughout, capturing moment-to-moment cognitive load, confusion, and discovery</li>
+              <li>Ran daily debriefs after each session to identify emerging patterns before synthesis, allowing real-time discussion guide iteration</li>
+              <li>Synthesised findings across four key areas: order management, UI customisation, payment tracking, and order creation</li>
+            </ul>
+            <div class="method-chips">
+              <span class="method-chip">Moderated UT</span>
+              <span class="method-chip">Think-Aloud Protocol</span>
+              <span class="method-chip">Prototype Testing</span>
+              <span class="method-chip">Screener Design</span>
+              <span class="method-chip">Daily Debriefs</span>
+              <span class="method-chip">Topline Reporting</span>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Key findings</h4>
+            <div class="insight-pills">
+              <div class="insight-pill"><strong>Order status needs one canonical location.</strong> Users highly valued visibility but were frustrated by repetition. Seeing the same status in chat and the right panel felt redundant, not helpful.</div>
+              <div class="insight-pill"><strong>Multi-order handling was broken for custom-product businesses.</strong> Users managing multiple orders from one customer had no way to track them separately. Unique order IDs were a clear, unmet need.</div>
+              <div class="insight-pill"><strong>Payment integration was the biggest unmet need.</strong> Users were manually switching between the app and payment apps to verify payment, then returning to mark orders paid. Automation here would eliminate a significant daily friction.</div>
+              <div class="insight-pill"><strong>Minimalism wins in order status design.</strong> A clean, 3-stage system, Ordered, Paid, Shipped, was universally preferred over complex dropdown configurations. Simplicity directly supported task speed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3: MSIL EV -->
+    <div class="work-item">
+      <div class="work-header" onclick="toggleWork(this)">
+        <span class="work-index">03</span>
+        <div class="work-meta">
+          <h3>Maruti Suzuki, EV Charging App &amp; Infotainment Research</h3>
+          <p>10-week mixed-method study across 4 cities to validate the connected EV ecosystem before launch</p>
+        </div>
+        <div class="work-tags">
+          <span class="tag">MSIL</span>
+          <span class="tag accent-tag">Diary Study</span>
+          <span class="tag">Mixed Method</span>
+          <span class="tag">Mobility</span>
+          <div class="work-toggle">+</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-body-grid">
+          <div class="work-col">
+            <h4>The problem</h4>
+            <div class="problem-statement">Can this EV charging app and infotainment ecosystem support a seamless real-world charging experience, or will it fail users when they need it most?</div>
+            <p>Maruti Suzuki was preparing to launch a connected EV charging ecosystem, a mobile app for finding, booking, and initiating charging sessions, integrated with an in-car infotainment system. But EV public charging is a high-anxiety experience: charger availability is inconsistent, payment flows fail, and users juggle multiple apps across operators. MSIL needed to validate whether their ecosystem could actually deliver before committing to launch.</p>
+            <p>The research had an unusual constraint: it needed to capture behaviour that only emerges over time. The anxiety that builds before a long journey, the coping strategies users develop after repeated failures, the workarounds that become routine. A single usability session couldn't capture this. The research design had to match the nature of the problem.</p>
+            <div class="impact-bar">
+              <span>Research impact</span>
+              <p>Pre-launch research across 26 users identified critical failure points in the charging initiation flow and infotainment integration, enabling the team to prioritise fixes before the product reached real customers.</p>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Approach &amp; execution</h4>
+            <ul>
+              <li>Designed and facilitated a 4-week longitudinal diary study, participants logged real charging sessions, emotions, and app interactions as they happened</li>
+              <li>Conducted in-person moderated usability sessions at actual MSIL charging stations and dealerships across Delhi, Bangalore, Mumbai, and Pune</li>
+              <li>Ran two participant batches to allow protocol refinement, Batch 1 findings directly shaped Batch 2 task design</li>
+              <li>26 participants across profiles: existing EV owners, daily commuters, business owners, retired users</li>
+              <li>Used hypothesis journey mapping before fieldwork to align the team on assumptions being tested</li>
+              <li>Conducted competitive benchmarking: evaluated Statiq, ChargeZone, Tata EZ Charge, and Zeon against the MSIL app across six dimensions</li>
+              <li>Synthesised data via affinity mapping, task success matrices, and failure point categorisation across 5 core user journeys</li>
+            </ul>
+            <div class="method-chips">
+              <span class="method-chip">Diary Study</span>
+              <span class="method-chip">Moderated UT (In-person)</span>
+              <span class="method-chip">Contextual Interviews</span>
+              <span class="method-chip">Field Observation</span>
+              <span class="method-chip">Competitive Benchmarking</span>
+              <span class="method-chip">Journey Mapping</span>
+              <span class="method-chip">Task Success Analysis</span>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Key findings</h4>
+            <div class="insight-pills">
+              <div class="insight-pill"><strong>Charging completion is the only metric that matters to EV owners.</strong> Every other app feature, trip planning, bookmarking, infotainment, is judged through whether it reliably helped them charge. One failure resets trust entirely.</div>
+              <div class="insight-pill"><strong>Task 3 (UPI charging initiation) failed at 73%.</strong> Payment flow failures, session rejections by CPO, and misleading "session active" states trapped users in retry loops without clear guidance on what went wrong or how to recover.</div>
+              <div class="insight-pill"><strong>Infotainment and mobile app were two separate products, not one ecosystem.</strong> Bookmarks, filters, and session history made on the phone did not sync to infotainment, forcing users to repeat work mid-journey while driving.</div>
+              <div class="insight-pill"><strong>VIN entry was the single biggest onboarding failure.</strong> Users found it unnecessary, hard to recall, and unlike any other app. Missing vehicle model variants made accuracy impossible.</div>
+              <div class="insight-pill"><strong>Trust is built slowly and broken instantly.</strong> Users who experienced one session failure, even if subsequently resolved, remained cautious about the app for all subsequent interactions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 4: Google / Infotainment -->
+    <div class="work-item">
+      <div class="work-header" onclick="toggleWork(this)">
+        <span class="work-index">04</span>
+        <div class="work-meta">
+          <h3>Infotainment Systems, Generative Research &amp; Behavioural Study</h3>
+          <p>Exploratory primary and secondary research on how mid-range car drivers interact with in-car systems</p>
+        </div>
+        <div class="work-tags">
+          <span class="tag">Automotive</span>
+          <span class="tag accent-tag">Generative Research</span>
+          <span class="tag">Behavioural</span>
+          <span class="tag">Safety</span>
+          <div class="work-toggle">+</div>
+        </div>
+      </div>
+      <div class="work-body">
+        <div class="work-body-grid">
+          <div class="work-col">
+            <h4>The problem</h4>
+            <div class="problem-statement">Which infotainment features do drivers actually use, which ones create safety risk, and what do users really want from the next generation of in-car interfaces?</div>
+            <p>Car infotainment systems were evolving rapidly. Larger touchscreens, more features, climate and volume controls migrating from physical buttons to touch UI. Manufacturers had strong opinions about what to add next. What they lacked was a clear, evidence-based picture of how mid-range car owners actually used these systems day-to-day.</p>
+            <p>This was generative research with no prototype to evaluate. The goal was to build the foundational understanding that would inform product strategy and design direction. That meant going broad before going deep: secondary research to map the landscape, then primary research to capture the lived reality of drivers.</p>
+            <div class="impact-bar">
+              <span>Research impact</span>
+              <p>Reframed the design problem, establishing that infotainment is not a standalone system but an extension of the user's phone, and identified the safety implications of touch-only control design for routine tasks.</p>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Approach &amp; execution</h4>
+            <ul>
+              <li>Conducted comprehensive secondary research: global literature review, industry reports, safety studies on driver distraction, and competitive analysis of infotainment UX across segments</li>
+              <li>Designed primary research covering six topic areas: usage patterns, interaction types, safety concerns, satisfaction, brand perception, and future expectations</li>
+              <li>Interviewed 9 mid-range car owners across varying levels of tech familiarity, from CarPlay-first users to those relying primarily on inbuilt navigation</li>
+              <li>Applied Red Route Analysis to map which features were used by everyone always, frequently, occasionally, or rarely, separating real usage from feature aspiration</li>
+              <li>Documented three distinct failure patterns: muscle memory loss, voice command fallback to touch, and phone substitution behaviour, each with specific safety implications</li>
+              <li>Mapped AI integration opportunities for personalisation, advanced navigation, and vehicle health monitoring as strategic forward-looking output</li>
+            </ul>
+            <div class="method-chips">
+              <span class="method-chip">In-depth Interviews</span>
+              <span class="method-chip">Secondary Research</span>
+              <span class="method-chip">Red Route Analysis</span>
+              <span class="method-chip">Behavioural Mapping</span>
+              <span class="method-chip">Competitive Analysis</span>
+              <span class="method-chip">Opportunity Mapping</span>
+            </div>
+          </div>
+          <div class="work-col">
+            <h4>Key findings</h4>
+            <div class="insight-pills">
+              <div class="insight-pill"><strong>The infotainment is experienced as a phone extension.</strong> CarPlay and Android Auto dominated actual daily usage. The inbuilt system was a fallback, not a primary interface. Design strategy needed to accommodate this reality, not fight it.</div>
+              <div class="insight-pill"><strong>Touchscreen-only routine controls actively create safety risk.</strong> Moving AC and volume to touch UI means drivers must look at the screen, a task that previously required zero visual attention. Studies showed 19 to 26 seconds of distraction per touchscreen task.</div>
+              <div class="insight-pill"><strong>Voice command failure cascades into touchscreen use, which cascades into phone use.</strong> Each fallback step increases distraction. Inconsistent voice recognition was not a minor annoyance. It was a direct safety issue with a documented consequence chain.</div>
+              <div class="insight-pill"><strong>60%+ of infotainment features are unknown to users.</strong> Feature underutilisation was not a discoverability failure. It was an information architecture failure. Features existed in menus that users had no reason to explore during a drive.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <p class="big-quote">"Good research doesn't just answer the question you were asked. It surfaces the question the team didn't know to ask."</p>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Research <em>capabilities</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-title">Qualitative Research</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Deep behavioural investigation through interviews, ethnography, and contextual inquiry. Skilled at building participant rapport that surfaces insights no survey can reach — across multilingual, tech-naive, and domain-expert user groups.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">In-depth Interviews</span>
+        <span class="skill-tag">Ethnography</span>
+        <span class="skill-tag">Contextual Inquiry</span>
+        <span class="skill-tag">Diary Studies</span>
+        <span class="skill-tag">Think-Aloud</span>
+        <span class="skill-tag">Moderation</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-title">Evaluative &amp; Usability Research</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Assessing design solutions against real user behaviour. Experienced running moderated sessions in high-stakes real-world contexts — EV charging stations, vehicle cabins, enterprise control rooms — not just lab settings.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Moderated UT</span>
+        <span class="skill-tag">Concept Testing</span>
+        <span class="skill-tag">Heuristic Evaluation</span>
+        <span class="skill-tag">Task Analysis</span>
+        <span class="skill-tag">Prototype Testing</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🗺️</div>
+      <div class="skill-title">Synthesis &amp; Insight Generation</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Translating raw, ambiguous data into sharp, prioritised insights that teams can act on. Expert at affinity mapping, journey mapping, and opportunity framing across complex multi-stakeholder research environments.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Affinity Mapping</span>
+        <span class="skill-tag">Journey Mapping</span>
+        <span class="skill-tag">Thematic Analysis</span>
+        <span class="skill-tag">Opportunity Mapping</span>
+        <span class="skill-tag">Behavioural Pattern Analysis</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">Research Operations</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Building research infrastructure from scratch — end-to-end playbooks, screener systems, recruitment pipelines, vendor coordination. Designed internal templates adopted across the YUJ research practice.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Screener Design</span>
+        <span class="skill-tag">Participant Recruitment</span>
+        <span class="skill-tag">Research Playbooks</span>
+        <span class="skill-tag">Vendor Coordination</span>
+        <span class="skill-tag">Reporting Frameworks</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Stakeholder Communication</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Translating research findings into product decisions. Led debriefs, synthesis workshops, and opportunity-mapping sessions for clients including Google, Meta, and Fortune 500 companies — using FigJam and Miro to drive alignment.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Debriefs</span>
+        <span class="skill-tag">Workshop Facilitation</span>
+        <span class="skill-tag">Topline Reports</span>
+        <span class="skill-tag">Stakeholder Alignment</span>
+        <span class="skill-tag">Presentation</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">🌏</div>
+      <div class="skill-title">Emerging Market Research</div>
+      <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;">Deep experience researching across diverse markets, navigating language diversity, trust barriers, digital literacy variation, and urban-rural context differences. Participant synthesis across 500+ users spanning consumer, enterprise, and public-sector domains.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Cross-cultural Research</span>
+        <span class="skill-tag">SMB Users</span>
+        <span class="skill-tag">Multilingual Research</span>
+        <span class="skill-tag">Trust &amp; Safety</span>
+        <span class="skill-tag">Digital Inclusion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" style="background: var(--paper-card);">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>How I <em>work</em></h2>
+  </div>
+  <div class="process-row">
+    <div class="process-step">
+      <div class="process-dot">01</div>
+      <h4>Scope &amp; Frame</h4>
+      <p>Define research questions, success criteria, and how findings will influence product decisions before a single participant is recruited</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">02</div>
+      <h4>Design &amp; Recruit</h4>
+      <p>Build screeners, discussion guides, and recruitment criteria calibrated to the right participants, not just available ones</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">03</div>
+      <h4>Field &amp; Capture</h4>
+      <p>Moderate with precision, structured enough for consistency across participants, flexible enough to follow what matters in the moment</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">04</div>
+      <h4>Synthesise</h4>
+      <p>Affinity mapping, behavioural pattern analysis, journey mapping — moving from raw observations to sharp, defensible insight clusters</p>
+    </div>
+    <div class="process-step">
+      <div class="process-dot">05</div>
+      <h4>Activate</h4>
+      <p>Deliver through stakeholder workshops, topline reports, and opportunity mapping sessions, ensuring findings drive decisions, not just decks</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 80px;">
+    <h3 style="font-family: var(--serif); font-size: 24px; letter-spacing: -0.02em; margin-bottom: 32px; color: var(--ink);">Methods in my toolkit</h3>
+    <div class="methods-grid">
+      <div class="method-card">
+        <div class="method-num">IDI</div>
+        <h4>In-depth Interviews</h4>
+        <p>1:1 moderated conversations that surface motivations, mental models, and the unspoken logic behind behaviour</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">UT</div>
+        <h4>Usability Testing</h4>
+        <p>Task-based evaluations in moderated sessions, remote, in-person, and in real-world field environments</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">DS</div>
+        <h4>Diary Studies</h4>
+        <p>Longitudinal tracking that captures what happens between sessions, the messy, time-distributed reality of actual use</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">CI</div>
+        <h4>Contextual Inquiry</h4>
+        <p>Observing users in their actual environment, essential when the context of use fundamentally shapes the experience</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">HE</div>
+        <h4>Heuristic Evaluation</h4>
+        <p>Expert-led interface review against established principles, rapid issue identification before user sessions begin</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">CT</div>
+        <h4>Concept Testing</h4>
+        <p>Evaluating early-stage ideas and prototypes before significant development investment is made</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">SR</div>
+        <h4>Secondary Research</h4>
+        <p>Literature review, competitive analysis, domain mapping, building the knowledge foundation before primary fieldwork</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">WS</div>
+        <h4>Synthesis Workshops</h4>
+        <p>Cross-functional sessions in FigJam and Miro to move teams from data to aligned direction together</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">SV</div>
+        <h4>Surveys</h4>
+        <p>Quantitative and mixed-method surveys to validate qualitative findings at scale and measure attitudes across larger samples</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">TSM</div>
+        <h4>Task Success Metrics</h4>
+        <p>Tracking completion rates, error rates, and time-on-task to quantify usability performance across key user journeys</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">CA</div>
+        <h4>Competitive Analysis</h4>
+        <p>Benchmarking products against competitors across defined dimensions to identify relative strengths, gaps, and opportunities</p>
+      </div>
+      <div class="method-card">
+        <div class="method-num">CS</div>
+        <h4>Card Sorting</h4>
+        <p>Open and closed card sorting to understand users' mental models and inform information architecture decisions</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>About <em>me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-sidebar">
+      <div class="about-name-card">
+        <div class="name">Pranjal Khadayate</div>
+        <div class="title">UX Researcher</div>
+      </div>
+      <div class="about-contact">
+        <a class="contact-item" href="mailto:pranjalkhadayate@gmail.com">
+          <span class="contact-icon">✉</span>
+          pranjalkhadayate@gmail.com
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/pranjal-khadayate" target="_blank">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/pranjal-khadayate
+        </a>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          Indore, India
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          +91 8269891454
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h3>Background</h3>
+      <p>
+        I'm a UX researcher with 4 years of experience leading end-to-end qualitative and mixed-method research. My work spans enterprise software, consumer platforms, mobility ecosystems, and emerging-market digital experiences, with research directly shaping product decisions at Google, Meta, Maruti Suzuki, Royal Enfield, and Otis.
+      </p>
+      <p>
+        I specialise in the human side of complex research challenges, the kind where the problem isn't just "does this design work?" but "why do users behave this way, and what does the product need to do differently?" That's meant facilitating 500+ participants across multiple geographies in contexts as varied as enterprise control rooms, EV charging stations in monsoon weather, and in-car usability sessions on moving vehicles.
+      </p>
+
+      <h3>What I bring to a team</h3>
+      <p>
+        Beyond individual studies, I build the infrastructure that makes research sustainable. At YUJ Designs, I created end-to-end research playbooks, screener systems, and reporting frameworks now used across the practice. I'm equally comfortable running discovery research that shapes product direction and evaluative research that validates design decisions before launch.
+      </p>
+      <p>
+        My background is in product design (Unitedworld Institute of Design, Ahmedabad, 2018-2022), which means I speak the language of design teams fluently and can bridge the gap between what research surfaces and what teams are able to act on.
+      </p>
+
+      <h3>Experience</h3>
+      <div class="exp-item">
+        <div class="exp-company">YUJ Designs</div>
+        <div class="exp-role">UX Researcher &nbsp;·&nbsp; Apr 2022 – Present &nbsp;·&nbsp; Pune (Remote)</div>
+        <p>Led 15+ qualitative and mixed-method research studies for Google, Meta, MSIL, Royal Enfield, and Otis across trust &amp; safety, conversational commerce, EV ecosystems, and enterprise mobility. Synthesised insights from 500+ multilingual participants. Built research operations infrastructure, playbooks, screener templates, recruitment workflows, adopted across the research practice.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-company">ZS Associates</div>
+        <div class="exp-role">Contractor, UX Research &amp; Design &nbsp;·&nbsp; May 2022 – May 2023 &nbsp;·&nbsp; Pune (Remote)</div>
+        <p>Conducted generative research and 25+ workflow interviews and moderated usability sessions with medical forecasters and data science teams for enterprise healthcare analytics platforms. Identified unmet workflow needs through contextual inquiry and stakeholder interviews prior to feature design decisions. Ran concurrent to YUJ engagement.</p>
+      </div>
+      <div class="exp-item">
+        <div class="exp-company">Unitedworld Institute of Design</div>
+        <div class="exp-role">Bachelor's in Design, Product Design &nbsp;·&nbsp; 2018 – 2022 &nbsp;·&nbsp; Ahmedabad</div>
+        <p>Foundation in design thinking, human-centred design methodology, and product development, providing the design literacy to collaborate effectively with product and design teams as a researcher.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<div class="tools-section">
+  <div style="max-width: 600px;">
+    <div class="section-header" style="margin-bottom: 0;">
+      <span class="section-num">05</span>
+      <h2 style="font-size: 32px;">Tools &amp; <em>platforms</em></h2>
+    </div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-chip">Figma</div>
+    <div class="tool-chip">FigJam</div>
+    <div class="tool-chip">Miro</div>
+    <div class="tool-chip">Lookback</div>
+    <div class="tool-chip">Dovetail</div>
+    <div class="tool-chip">Maze</div>
+    <div class="tool-chip">Zoom</div>
+    <div class="tool-chip">Discuss.io</div>
+    <div class="tool-chip">Google Sheets</div>
+    <div class="tool-chip">Notion</div>
+    <div class="tool-chip">MS Teams</div>
+    <div class="tool-chip">Recollective</div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="f-name">Pranjal Khadayate</div>
+    <p style="margin-top: 8px;">UX Researcher &amp; Design Researcher</p>
+  </div>
+  <div style="text-align: right;">
+    <p>pranjalkhadayate@gmail.com</p>
+    <p style="margin-top: 4px;">+91 8269891454 &nbsp;·&nbsp; Indore, India</p>
+    <p style="margin-top: 4px;">linkedin.com/in/pranjal-khadayate</p>
+  </div>
+</footer>
+
+<script>
+function toggleWork(header) {
+  const item = header.parentElement;
+  const body = item.querySelector('.work-body');
+  const toggle = header.querySelector('.work-toggle');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.work-body.open').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.work-toggle.open').forEach(t => t.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    toggle.classList.add('open');
+    setTimeout(() => { item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
+  }
+}
+</script>
+</body>
+</html>
